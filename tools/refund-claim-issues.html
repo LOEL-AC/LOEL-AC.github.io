@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>경정청구 쟁점별 해석 찾기 | 외부감사·세무 실무 노트 · 로엘회계법인</title>
+<meta name="description" content="세목과 쟁점을 고르면 경정청구와 관련된 국세청·기획재정부 해석과 조세심판원 결정의 요지, 원문 주소, 경정청구 기한을 보여 줍니다. 고른 내용은 사용하는 브라우저 안에서만 처리하며 전송하거나 저장하지 않습니다.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="name" href="../index.html">외부감사·세무 실무 노트</a>
+  <span class="org">로엘회계법인 대표공인회계사</span>
+  <nav><a href="../index.html#tools">실무 도구</a><a href="../index.html#notes">실무 해설</a><a href="../index.html#about">소개</a><a href="../index.html#contact">문의</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>경정청구 쟁점별 해석 찾기</h1>
+  <p class="meta">기준: 「국세기본법」 제4조·제5조·제45조의2 · 해석 목록 기준일 2026. 12. 10. · 최종 확인 2026. 12. 19.</p>
+  <p class="lead">세목과 쟁점을 고르면 경정청구 검토에 참고할 국세청·기획재정부 해석과 조세심판원 결정의 요지, 원문 주소를 보여 줍니다. 경정청구는 원칙적으로 법정신고기한(원천세는 연말정산세액이나 원천징수세액의 납부기한)이 지난 뒤 5년 이내에 할 수 있고, 후발적 사유가 생긴 경우에는 그 사유가 발생한 것을 안 날부터 3개월 이내에 할 수 있습니다(「국세기본법」 제45조의2).</p>
+
+  <div class="notice">
+    <p><strong>정보 보호</strong> 로엘회계법인은 이 화면에서 대화 내용, 이름, 회사 이름, 사업자등록번호, 금액, 연락처를 요청하지 않으며 받지도 않습니다. 고르신 세목과 쟁점은 사용하는 브라우저 안에서만 처리하며 로엘회계법인에 전송하거나 저장하지 않습니다. 이 화면에는 방문 분석이나 광고 추적 코드가 없습니다. 사이트를 여는 과정의 접속 기록은 사이트를 맡은 호스팅 업체가 보관할 수 있습니다.</p>
+  </div>
+
+  <form class="tool" id="pick" onsubmit="show(); return false;">
+    <label for="tax">세목</label>
+    <select id="tax">
+      <option value="all">전체</option>
+      <option value="cit">법인세</option>
+      <option value="vat">부가가치세</option>
+      <option value="pit">종합소득세</option>
+      <option value="wht">원천세</option>
+    </select>
+    <label for="issue">쟁점</label>
+    <select id="issue">
+      <option value="all">전체</option>
+      <option value="credit">세액공제(통합투자·고용 등)</option>
+      <option value="exempt">세액감면(창업중소기업 등)</option>
+      <option value="timing">익금·손금과 귀속 시기</option>
+      <option value="baddebt">대손</option>
+      <option value="penalty">가산세</option>
+      <option value="procedure">청구 기한·절차</option>
+    </select>
+    <button type="submit">해석 보기</button>
+  </form>
+
+  <div id="list" aria-live="polite"></div>
+  <p class="note">공개된 해석·결정의 목록이며 개별 사안의 결과를 뜻하지 않습니다. 해석과 결정은 회신·결정 당시의 사실관계와 법령을 전제로 하므로, 실제 적용 전에는 회사의 사실관계와 현행 조문을 대조해야 합니다.</p>
+
+  <h2 id="deadline">경정청구 기한 계산</h2>
+  <form class="tool" onsubmit="calc(); return false;">
+    <label for="kind">청구 사유</label>
+    <select id="kind" onchange="kindChange()">
+      <option value="normal">통상(신고 과다·공제 누락 등)</option>
+      <option value="later">후발적 사유(판결·계약 해제 등)</option>
+    </select>
+    <label for="base" id="baseLabel">당초 법정신고기한(원천세는 납부기한)</label>
+    <input type="date" id="base">
+    <button type="submit">계산하기</button>
+  </form>
+  <div id="result" aria-live="polite"></div>
+  <p class="basis">기간은 「민법」에 따라 계산합니다(「국세기본법」 제4조). 통상의 경정청구는 법정신고기한(원천세는 연말정산세액이나 원천징수세액의 납부기한, 「국세기본법」 제45조의2 제5항)의 다음 날부터 5년, 후발적 사유는 안 날의 다음 날부터 3개월로 계산했습니다. 기한의 마지막 날이 토요일·일요일이면 그다음 평일까지로 늦췄고, 공휴일·대체공휴일·노동절도 다음 날이 기한이 되지만(「국세기본법」 제5조 제1항) 이 계산에는 공휴일을 반영하지 않았습니다. 세무서의 결정·경정으로 늘어난 세액은 그 처분을 안 날(처분의 통지를 받은 때에는 그 받은 날)부터 3개월 이내(법정신고기한이 지난 뒤 5년 이내로 한정)라는 별도 기한이 있습니다(「국세기본법」 제45조의2 제1항 단서).</p>
+
+  <h2 id="ai-link">AI에게 이 화면 주소를 만들게 하는 법</h2>
+  <p>AI와 상담하던 중이라면 대화를 옮길 필요 없이 AI에게 아래처럼 요청하면 됩니다. AI가 만든 주소를 누르면 세목과 쟁점이 미리 골라진 채로 이 화면이 열립니다.</p>
+  <p class="quote">"방금 대화의 쟁점으로 로엘 경정청구 쟁점 찾기 주소를 만들어 줘. 형식은 이 화면 주소 뒤에 #세목=법인세&amp;쟁점=세액공제처럼 붙이는 것이고, 세목은 법인세·부가가치세·종합소득세·원천세, 쟁점은 세액공제·세액감면·귀속시기·대손·가산세·기한절차 가운데 하나야. 회사 이름이나 금액은 넣지 마."</p>
+  <p class="basis">주소의 '#' 뒤에 붙은 값은 웹 브라우저가 서버로 보내지 않고 이 화면 안에서만 읽습니다. 정해진 값이 아니면 무시합니다.</p>
+
+  <h2 id="ask">경정청구 검토를 맡기는 방법</h2>
+  <p>로엘회계법인은 카카오톡 채널 '로엘회계법인'에서 경정청구 검토 의뢰를 받습니다. 상담을 시작하면 먼저 개인정보 처리 동의를 받고, 회사의 감사인 선임 여부를 확인한 뒤 검토 범위를 정합니다. 의뢰 전에는 회사 이름과 자료를 보내지 마십시오.</p>
+
+  <section class="contact" id="contact">
+    <p>카카오톡 채널 '로엘회계법인'</p>
+    <a class="btn" href="https://pf.kakao.com/_pAjBX/chat" rel="noopener">카카오톡으로 문의하기</a>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap legal-id">외부감사·세무 실무 노트 · 로엘회계법인 대표공인회계사</div></footer>
+
+<script>
+/* 해석 목록(검수본). 출처: 국세청 국세법령정보시스템·조세심판원 공개 자료. 기준일 2026. 12. 10. */
+var DATA = [
+  {tax: ['vat'], issue: ['baddebt'], kind: '기획재정부 해석', no: '부가가치세제과-50001', date: '2025. 9. 30.',
+   q: '플랫폼사업자로부터 받지 못한 판매대금이 부가가치세 대손세액공제 대상인지',
+   a: '플랫폼사업자로부터 받지 못한 판매대금은 부가가치세 대손세액공제 적용 대상에 해당함',
+   law: '「부가가치세법」 제45조', check: '회수하지 못한 사유가 법정 대손 사유에 해당하는지, 그 사유가 확정된 시기',
+   url: '../notes/refund-claim-rulings-202612.html'},
+  {tax: ['cit', 'vat'], issue: ['timing'], kind: '조세심판원 결정', no: '조심 2024서4862', date: '2025. 5. 14.',
+   q: '경정청구로 환급받은 부가가치세 매입세액을 환급받은 사업연도에 다시 익금에 산입한 경우',
+   a: '당초 사업연도에서 이미 손금불산입으로 바로잡은 이 사건에서 환급금은 익금이 아니며, 환급받은 사업연도의 법인세 경정청구 거부는 잘못',
+   law: '「법인세법」 제40조, 제21조 제1호', check: '당초 사업연도에 손금불산입했는지와 그 순서',
+   url: '../notes/refund-claim-rulings-202612.html'},
+  {tax: ['cit', 'pit'], issue: ['credit', 'procedure'], kind: '국세청 해석', no: '서면-2024-법규법인-2296(법규과-177)', date: '2025. 1. 24.',
+   q: '고용이 늘어난 첫해의 고용증대세액공제를 경정청구 기간이 지나 받지 못한 경우, 그 뒤 연도의 추가공제를 받을 수 있는지',
+   a: '경정청구 기간 경과로 해당 과세연도에 공제를 받지 못했더라도, 이후 경정청구 기간 내의 과세연도에 고용이 감소하지 않아 추가공제 요건을 충족하면 추가공제가 가능함',
+   law: '「조세특례제한법」 제29조의7, 「국세기본법」 제45조의2', check: '첫해 공제 요건 충족 여부, 그 뒤 연도의 상시근로자 수가 줄지 않았는지',
+   url: 'https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=200000000000010138'},
+  {tax: ['cit', 'pit'], issue: ['credit'], kind: '국세청 해석', no: '서면-2024-법인-0625(법인세과-590)', date: '2024. 4. 22.',
+   q: '중소기업 사회보험료 세액공제 2차 연도분과 통합고용세액공제 1차 연도분을 같은 해에 함께 받을 수 있는지',
+   a: '중소기업 사회보험료 세액공제 2차 연도분을 공제받는 과세연도에 통합고용세액공제 요건을 충족하면, 통합고용세액공제 1차 연도 공제는 2차 연도분 공제 여부와 관계없이 각각 공제할 수 있음(사회보험료 세액공제 2차 연도분에 한정)',
+   law: '「조세특례제한법」 제29조의8, 제30조의4, 제127조 제11항', check: '두 공제의 요건을 각각 충족하는지. 통합고용세액공제는 2025. 12. 23. 개정으로 2026. 12. 31.이 속하는 과세연도부터 계산 구조가 바뀌므로 해당 연도 조문과 대조',
+   url: 'https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=200000000000007988'},
+  {tax: ['cit', 'pit'], issue: ['credit'], kind: '국세청 해석', no: '서면-2023-법규법인-3508(법규과-956)', date: '2024. 4. 22.',
+   q: '병역을 이행했는지 확인할 수 없는 근로자를 청년등 외 상시근로자로 보아 고용증대세액공제를 받을 수 있는지',
+   a: '병역 이행 여부를 확인할 수 없어 청년등 상시근로자인지 불분명하면 청년등 외 상시근로자로 보아 공제를 적용할 수 있음',
+   law: '「조세특례제한법」 제29조의7, 같은 법 시행령 제26조의7', check: '공제 인원 계산에서 해당 근로자를 빼고 신고했는지. 이 공제는 고용이 늘어난 과세연도가 2024. 12. 31.이 속하는 과세연도까지인 경우에 적용(공제는 그 뒤 1년, 중소·중견기업은 2년 이어짐)',
+   url: 'https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=200000000000004162'},
+  {tax: ['cit', 'pit'], issue: ['credit'], kind: '국세청 해석', no: '서면-2023-법인-3581(법인세과-1771)', date: '2023. 11. 20.',
+   q: '부칙에 따라 투자가 한 해에 모두 이루어진 것으로 보아 공제받은 경우, 다음 해 추가공제의 직전 3년 연평균 투자금액 계산 방법',
+   a: '직전 3년간 연평균 투자금액은 매 과세연도에 실제 투자한 금액을 기준으로 계산함',
+   law: '「조세특례제한법」 제24조, 같은 법 시행령 제21조, 부칙(법률 제17759호) 제4조', check: '연도별 실제 투자금액과 신고 때 쓴 연평균 금액이 같은지. 추가공제율은 그 뒤 개정되었으므로 해당 연도 조문과 대조',
+   url: 'https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=200000000000000989'},
+  {tax: ['cit'], issue: ['exempt'], kind: '국세청 사전답변', no: '사전-2024-법규법인-0175(법규과-774)', date: '2024. 3. 29.',
+   q: '사업자등록 없이 원천징수되는 인적용역 소득이 있던 개인이 법인을 세운 것이 창업중소기업 세액감면의 창업인지',
+   a: '원천징수대상 인적용역 사업소득이 있던 개인이 법인을 설립하여 사업을 개시하는 경우 감면 대상 창업에 해당함',
+   law: '「조세특례제한법」 제6조', check: '사전답변은 신청인의 사실관계에만 해당. 설립 법인의 업종이 감면 대상 업종인지. 같은 조는 회신 뒤 개정되어 창업 시기별 감면율이 다르므로 창업 연도의 조문과 대조',
+   url: 'https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=200000000000003642'},
+  {tax: ['cit'], issue: ['baddebt'], kind: '국세청 해석', no: '서면-2024-법인-4501(법인세과-771)', date: '2025. 5. 12.',
+   q: '거래처를 사칭한 사기로 송금한 선급금을 피의자를 특정하지 못해 수사가 중지된 경우 대손금으로 손금에 산입할 수 있는지',
+   a: '해당 선급금이 「법인세법 시행령」 제19조의2 제1항 제4호의 사유로 회수할 수 없는 채권이 된 경우 그 사유가 발생한 날이 속하는 사업연도에 손금에 산입함. 다만 피의자가 특정된 뒤 채무자에게 변제능력이 있음에도 강제집행 등 회수 조치 없이 소멸시효가 완성될 때까지 방치하면 채권의 임의포기로 봄',
+   law: '「법인세법」 제19조의2, 같은 법 시행령 제19조의2', check: '「민법」상 소멸시효가 완성된 날과 그 사업연도, 피의자가 특정된 뒤 채무자에게 변제능력이 있었는지와 회수 조치를 했는지',
+   url: 'https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=200000000000015026'},
+  {tax: ['cit'], issue: ['timing'], kind: '국세청 해석', no: '서면-2025-법인-1153(법인세과-1292)', date: '2025. 8. 19.',
+   q: '청산하지 않고 폐업했다가 다시 사업을 시작한 법인이 폐업 전 이월결손금을 공제할 수 있는지',
+   a: '폐업신고 전에 공제받지 못한 이월결손금으로서 공제기간이 지나지 않은 것은 재개업일이 속하는 사업연도 이후의 소득금액에서 공제할 수 있음(기존 회신 사례를 안내한 형식)',
+   law: '「법인세법」 제13조', check: '결손금이 생긴 사업연도별 공제기간(발생 연도에 따라 다름)이 남아 있는지',
+   url: 'https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=200000000000015042'},
+  {tax: ['wht'], issue: ['penalty'], kind: '국세청 해석', no: '서면-2024-원천-0297', date: '2024. 3. 12.',
+   q: '임금협상이 늦어져 전년도분 인상 급여를 소급해 지급할 때 원천징수 등 납부지연가산세를 내는지',
+   a: '재계산한 원천징수세액을 납부지연가산세 없이 지급일의 다음 달 10일까지 납부함',
+   law: '「소득세법」 제128조, 같은 법 시행령 제49조, 「국세기본법」 제47조의5', check: '소급 인상분에 가산세를 이미 냈는지, 실제 지급일과 납부일',
+   url: 'https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=200000000000010779'}
+];
+var TAX = {all: 1, cit: 1, vat: 1, pit: 1, wht: 1};
+var ISSUE = {all: 1, credit: 1, exempt: 1, timing: 1, baddebt: 1, penalty: 1, procedure: 1};
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+function show() {
+  var t = document.getElementById('tax').value, i = document.getElementById('issue').value;
+  var rows = DATA.filter(function (d) { return (t === 'all' || d.tax.indexOf(t) >= 0) && (i === 'all' || d.issue.indexOf(i) >= 0); });
+  var out = document.getElementById('list');
+  if (!rows.length) { out.innerHTML = '<p>고르신 조합에 해당하는 해석이 아직 목록에 없습니다. 세목이나 쟁점을 "전체"로 바꿔 보십시오.</p>'; return; }
+  var html = '<p class="verdict">해석·결정 ' + rows.length + '건</p>';
+  rows.forEach(function (d) {
+    html += '<div class="ruling"><p class="ruling-head"><span class="nowrap">' + esc(d.no) + '</span> · ' + esc(d.date) + ' · ' + esc(d.kind) + '</p>'
+      + '<p><strong>' + esc(d.q) + '</strong></p><p>' + esc(d.a) + '</p>'
+      + '<p class="basis">관련 조문: ' + esc(d.law) + '<br>확인할 사실: ' + esc(d.check) + '<br><a href="' + esc(d.url) + '" rel="noopener">' + (d.url.indexOf('http') === 0 ? '원문 보기(국세법령정보시스템)' : '해설 글 보기') + '</a></p></div>';
+  });
+  out.innerHTML = html;
+}
+var KO = {'세목': 'tax', '쟁점': 'issue', '전체': 'all', '법인세': 'cit', '부가가치세': 'vat', '종합소득세': 'pit', '원천세': 'wht',
+  '세액공제': 'credit', '세액감면': 'exempt', '귀속시기': 'timing', '대손': 'baddebt', '가산세': 'penalty', '기한절차': 'procedure'};
+function dec(s) { try { s = decodeURIComponent(s); } catch (e) { return ''; } return KO.hasOwnProperty(s) ? KO[s] : s; }
+function fromHash() {
+  var h = location.hash.replace(/^#/, ''), p = {};
+  h.split('&').forEach(function (kv) { var a = kv.split('='); if (a.length === 2) p[dec(a[0])] = dec(a[1]); });
+  if (!h) return;
+  document.getElementById('tax').value = TAX.hasOwnProperty(p.tax) ? p.tax : 'all';
+  document.getElementById('issue').value = ISSUE.hasOwnProperty(p.issue) ? p.issue : 'all';
+  show();
+}
+window.addEventListener('hashchange', fromHash);
+fromHash();
+
+var W = ['일', '월', '화', '수', '목', '금', '토'];
+function fmt(dt) { return dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일(' + W[dt.getDay()] + ')'; }
+function addMonthsEnd(start, months) {
+  var y = start.getFullYear(), mo = start.getMonth() + months, d = start.getDate();
+  var ty = y + Math.floor(mo / 12), tm = mo % 12, last = new Date(ty, tm + 1, 0).getDate();
+  if (d > last) return new Date(ty, tm, last);
+  return new Date(ty, tm, d - 1);
+}
+function kindChange() {
+  document.getElementById('baseLabel').textContent = document.getElementById('kind').value === 'later' ? '후발적 사유가 발생한 것을 안 날' : '당초 법정신고기한(원천세는 납부기한)';
+}
+function calc() {
+  var v = document.getElementById('base').value, out = document.getElementById('result');
+  if (!v) { out.innerHTML = '<p>날짜를 입력해 주십시오.</p>'; return; }
+  var p = v.split('-'), base = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  var later = document.getElementById('kind').value === 'later';
+  var start = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1);
+  var end = addMonthsEnd(start, later ? 3 : 60), moved = false;
+  while (end.getDay() === 6 || end.getDay() === 0) { end = new Date(end.getFullYear(), end.getMonth(), end.getDate() + 1); moved = true; }
+  var html = '<p class="verdict">경정청구 기한(공휴일 조정 전): ' + fmt(end) + '까지</p>';
+  html += '<p>' + (later ? '후발적 사유: 그 사유가 발생한 것을 안 날부터 3개월 이내(「국세기본법」 제45조의2 제2항)' : '통상: 법정신고기한(원천세는 납부기한)이 지난 뒤 5년 이내(「국세기본법」 제45조의2 제1항 본문, 원천세는 같은 조 제5항)') + '</p>';
+  if (moved) html += '<p class="note">계산한 마지막 날이 토요일 또는 일요일이어서 다음 평일로 늦췄습니다(「국세기본법」 제5조 제1항).</p>';
+  html += '<p class="note">공휴일은 반영하지 않은 참고 계산입니다. 기한 전에 청구를 마치는 것이 안전합니다.</p>';
+  out.innerHTML = html;
+}
+</script>
+</body>
+</html>

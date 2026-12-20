@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>감사인 선임 기한 계산 | 외부감사·세무 실무 노트 · 로엘회계법인</title>
+<meta name="description" content="사업연도 개시일과 초도감사 여부로 「주식회사 등의 외부감사에 관한 법률」 제10조에 따른 감사인 선임 기한(4개월 또는 45일)을 계산합니다.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="name" href="../index.html">외부감사·세무 실무 노트</a>
+  <span class="org">로엘회계법인 대표공인회계사</span>
+  <nav><a href="../index.html#tools">실무 도구</a><a href="../index.html#notes">실무 해설</a><a href="../index.html#about">소개</a><a href="../index.html#contact">문의</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>감사인 선임 기한 계산</h1>
+  <p class="meta">기준: 「주식회사 등의 외부감사에 관한 법률」 제10조 제1항·제2항, 「민법」 제157조·제160조·제161조 · 최종 확인 2026. 12. 19.</p>
+  <p class="lead">직전 사업연도에 회계감사를 받지 않은 회사(초도감사)는 사업연도 개시일부터 4개월 이내에, 그 밖의 회사는 45일 이내에 감사인을 선임해야 합니다. 「상법」 제542조의11 또는 「금융회사의 지배구조에 관한 법률」 제16조에 따라 감사위원회를 설치해야 하는 회사는 45일이 아니라 사업연도 개시일 이전에 선임해야 하며, 이 계산기는 그 경우를 다루지 않습니다.</p>
+
+  <form class="tool" onsubmit="calc(); return false;">
+    <label for="start">이번 사업연도 개시일</label>
+    <input type="date" id="start">
+    <label class="check"><input type="checkbox" id="first" checked> 직전 사업연도에 회계감사를 받지 않았습니다(초도감사).</label>
+    <button type="submit">계산하기</button>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+
+  <h2>계산 방법</h2>
+  <div class="table-wrap"><table class="stack">
+    <tr><th>구분</th><th>선임 기한</th><th>1월 1일 개시 회사 예시</th></tr>
+    <tr><td>초도감사(직전 사업연도에 회계감사를 받지 않은 회사)</td><td data-label="선임 기한">사업연도 개시일부터 4개월 이내(「주식회사 등의 외부감사에 관한 법률」 <span class="nowrap">제10조 제2항</span>)</td><td data-label="1월 1일 개시 회사 예시">4월 30일</td></tr>
+    <tr><td>그 밖의 회사(직전 사업연도에 회계감사를 받은 회사)</td><td data-label="선임 기한">사업연도 개시일부터 45일 이내(<span class="nowrap">같은 조 제1항</span>)</td><td data-label="1월 1일 개시 회사 예시">2월 14일</td></tr>
+  </table></div>
+  <p class="basis">사업연도는 오전 0시에 시작하므로 개시일을 첫날로 산입합니다(「민법」 제157조 단서). 45일은 개시일을 포함한 45번째 날이고, 4개월은 달력에 따라 계산해 마지막 달에서 개시일에 해당하는 날의 전날에 끝나며, 그 날이 없으면 그 달 말일에 끝납니다(「민법」 제160조). 예를 들어 1월 15일에 개시했다면 4개월 기한은 5월 14일입니다. 말일이 토요일이나 공휴일이면 다음 날 만료로 볼 여지가 있으나(「민법」 제161조), 이 계산에는 공휴일을 반영하지 않았으므로 기한 전 평일에 선임을 마치는 것이 안전합니다.</p>
+
+  <section class="contact" id="contact">
+    <p>카카오톡 채널 '로엘회계법인'</p>
+    <a class="btn" href="https://pf.kakao.com/_pAjBX/chat" rel="noopener">카카오톡으로 문의하기</a>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap legal-id">외부감사·세무 실무 노트 · 로엘회계법인 대표공인회계사</div></footer>
+
+<script>
+var W = ['일', '월', '화', '수', '목', '금', '토'];
+function fmt(dt) {
+  return dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일(' + W[dt.getDay()] + ')';
+}
+function plusMonthsEnd(start, months) {
+  var y = start.getFullYear(), mo = start.getMonth() + months, d = start.getDate();
+  var ty = y + Math.floor(mo / 12), tm = mo % 12;
+  var last = new Date(ty, tm + 1, 0).getDate();
+  if (d > last) return new Date(ty, tm, last);
+  return new Date(ty, tm, d - 1);
+}
+function calc() {
+  var v = document.getElementById('start').value;
+  var out = document.getElementById('result');
+  if (!v) { out.innerHTML = '<p>사업연도 개시일을 입력해 주십시오.</p>'; return; }
+  var p = v.split('-');
+  var start = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  var first = document.getElementById('first').checked;
+  var end = first ? plusMonthsEnd(start, 4) : new Date(start.getFullYear(), start.getMonth(), start.getDate() + 44);
+  var html = '<p class="verdict">선임 기한(휴일 조정 전): ' + fmt(end) + '까지</p>';
+  html += '<p>' + (first ? '초도감사: 사업연도 개시일부터 4개월 이내(「주식회사 등의 외부감사에 관한 법률」 제10조 제2항)' : '직전 사업연도에 감사를 받은 회사: 사업연도 개시일부터 45일 이내(「주식회사 등의 외부감사에 관한 법률」 제10조 제1항)') + '</p>';
+  if (end.getDay() === 6 || end.getDay() === 0) html += '<p class="note">계산된 기한의 말일이 주말입니다. 기간의 말일이 토요일이나 공휴일이면 그다음 날로 만료된다는 「민법」 제161조에 따라 늦춰질 여지가 있으나, 주말 전에 선임을 마치는 것이 안전합니다.</p>';
+  html += '<p class="note">법령 기준에 따른 참고 계산이며, 감사위원회 설치 의무 회사이거나 감사인 지정 등 다른 사유가 있으면 기한이 달라질 수 있습니다.</p>';
+  out.innerHTML = html;
+}
+</script>
+</body>
+</html>

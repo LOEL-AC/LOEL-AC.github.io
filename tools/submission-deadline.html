@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>감사 전 재무제표 제출 기한 계산 | 외부감사·세무 실무 노트 · 로엘회계법인</title>
+<meta name="description" content="정기총회 날짜로 회사가 감사 전 재무제표를 감사인에게 내야 하는 기한(6주 전)과 감사인이 감사보고서를 회사에 내야 하는 기한(1주 전)을 계산합니다.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#result p + .verdict { margin-top: 24px; }</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="name" href="../index.html">외부감사·세무 실무 노트</a>
+  <span class="org">로엘회계법인 대표공인회계사</span>
+  <nav><a href="../index.html#tools">실무 도구</a><a href="../index.html#notes">실무 해설</a><a href="../index.html#about">소개</a><a href="../index.html#contact">문의</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>감사 전 재무제표 제출 기한 계산</h1>
+  <p class="meta">기준: 「주식회사 등의 외부감사에 관한 법률」 제6조 제2항, 제23조 제1항, 같은 법 시행령 제8조 제1항·제2항, 제27조 제1항·제2항 · 최종 확인 2026. 12. 19.</p>
+  <p class="lead">외부감사를 받는 회사는 정기총회 6주 전까지 감사 전 재무제표를 감사인에게 제출해야 하고, 감사인은 정기총회 1주 전까지 감사보고서를 회사에 제출해야 합니다. 정기총회 날짜를 넣으면 두 기한을 계산합니다. 연결재무제표, 회생절차가 진행 중인 회사, 사업보고서 제출기한 이후 정기총회를 여는 사업보고서 제출대상법인은 기한이 달라 이 계산기에서 다루지 않습니다.</p>
+
+  <form class="tool" onsubmit="calc(); return false;">
+    <label for="agm">정기총회 날짜(예정일)</label>
+    <input type="date" id="agm">
+    <button type="submit">계산하기</button>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+
+  <h2>계산 방법</h2>
+  <p>정기총회일은 빼고 그 전날부터 거꾸로 6주(42일)를 센 다음, 그 앞날까지 제출하는 것으로 계산합니다. 2027년 3월 26일(금)에 정기총회를 열면 감사 전 재무제표는 2월 11일(목)까지, 감사보고서는 3월 18일(목)까지입니다. 정기총회 날짜를 앞당기면 제출 기한도 같은 날수만큼 앞당겨집니다.</p>
+  <p>금융감독원은 감사 전 재무제표의 제출 기한이 공휴일이면 그다음 영업일을 제출 기한으로 인정한다고 안내합니다. 기한 계산을 하루만 잘못해도 지연 제출이 되므로 며칠 여유를 두고 제출하는 것이 안전합니다.</p>
+  <p class="basis">근거: 「민법」 제157조(거꾸로 세는 계산에 유추 적용), 금융감독원 보도자료 '2024 회계연도 감사전 재무제표 점검결과 및 유의사항 안내'(2026. 9. 3.)</p>
+
+  <h2>기한이 다르게 정해진 경우</h2>
+  <div class="table-wrap"><table class="stack">
+    <tr><th>구분</th><th>감사 전 재무제표 제출 기한</th></tr>
+    <tr><td>연결재무제표(한국채택국제회계기준을 적용하는 회사)</td><td data-label="제출 기한">정기총회 4주 전(회생절차가 진행 중인 회사는 사업연도 종료 후 60일 이내)</td></tr>
+    <tr><td>연결재무제표(한국채택국제회계기준을 적용하지 않는 회사)</td><td data-label="제출 기한">사업연도 종료 후 90일 이내(사업보고서 제출대상법인 중 직전 사업연도 말 자산총액이 2조원 이상인 법인은 70일 이내)</td></tr>
+    <tr><td>회생절차가 진행 중인 회사의 재무제표(연결재무제표 제외)</td><td data-label="제출 기한">사업연도 종료 후 45일 이내</td></tr>
+    <tr><td>사업보고서 제출기한 이후 정기총회를 여는 사업보고서 제출대상법인의 재무제표(연결재무제표 제외)</td><td data-label="제출 기한">사업보고서 제출기한 6주 전(회생절차가 진행 중인 회사는 사업연도 종료 후 45일 이내)</td></tr>
+    <tr><td>사업보고서 제출기한 이후 정기총회를 여는 사업보고서 제출대상법인의 연결재무제표(한국채택국제회계기준을 적용하는 회사)</td><td data-label="제출 기한">사업보고서 제출기한 4주 전(회생절차가 진행 중인 회사는 사업연도 종료 후 60일 이내)</td></tr>
+  </table></div>
+  <p class="basis">근거: 「주식회사 등의 외부감사에 관한 법률 시행령」 제8조 제1항·제2항. 주권상장법인, 대형비상장주식회사, 금융회사는 감사인에게 제출한 뒤 즉시 증권선물위원회에도 제출해야 합니다(「주식회사 등의 외부감사에 관한 법률」 제6조 제4항, 같은 법 시행령 제8조 제3항·제5항).</p>
+  <p>감사인이 감사보고서를 회사에 제출하는 기한도 다음 경우에는 다릅니다. 한국채택국제회계기준을 적용하는 회사의 연결재무제표는 재무제표와 기한이 같습니다.</p>
+  <div class="table-wrap"><table class="stack">
+    <tr><th>구분</th><th>감사보고서 제출 기한</th></tr>
+    <tr><td>연결재무제표(한국채택국제회계기준을 적용하지 않는 회사)</td><td data-label="제출 기한">사업연도 종료 후 120일 이내(사업보고서 제출대상법인 중 직전 사업연도 말 자산총액이 2조원 이상인 법인은 90일 이내)</td></tr>
+    <tr><td>회생절차가 진행 중인 회사의 재무제표와 연결재무제표(위 연결재무제표 제외)</td><td data-label="제출 기한">사업연도 종료 후 3개월 이내</td></tr>
+    <tr><td>사업보고서 제출기한 이후 정기총회를 여는 사업보고서 제출대상법인의 재무제표와 연결재무제표(위 연결재무제표 제외)</td><td data-label="제출 기한">사업보고서 제출기한 1주 전(회생절차가 진행 중인 회사는 사업연도 종료 후 3개월 이내)</td></tr>
+  </table></div>
+  <p class="basis">근거: 「주식회사 등의 외부감사에 관한 법률 시행령」 제27조 제1항·제2항</p>
+  <p>첫 감사를 준비하는 순서는 <a href="../notes/first-audit-preparation.html">처음 외부감사를 받는 해 미리 준비할 것</a>에 정리했습니다.</p>
+
+  <section class="contact" id="contact">
+    <p>카카오톡 채널 '로엘회계법인'</p>
+    <a class="btn" href="https://pf.kakao.com/_pAjBX/chat" rel="noopener">카카오톡으로 문의하기</a>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap legal-id">외부감사·세무 실무 노트 · 로엘회계법인 대표공인회계사</div></footer>
+
+<script>
+var W = ['일', '월', '화', '수', '목', '금', '토'];
+/* 공휴일(대체공휴일 포함): 2026. 12. 25.과 2027년. 출처: 우주항공청 2027년 월력요항, 「관공서의 공휴일에 관한 규정」 제2조·제3조 */
+var H = ['2026-12-25', '2027-01-01', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09', '2027-03-01', '2027-05-01', '2027-05-03', '2027-05-05', '2027-05-13', '2027-06-06', '2027-07-17', '2027-07-19', '2027-08-15', '2027-08-16', '2027-09-14', '2027-09-15', '2027-09-16', '2027-10-03', '2027-10-04', '2027-10-09', '2027-10-11', '2027-12-25', '2027-12-27'];
+function iso(dt) { return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); }
+function fmt(dt) { return dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일(' + W[dt.getDay()] + ')'; }
+function add(dt, n) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n); }
+function holiday(dt) { return dt.getDay() === 0 || H.indexOf(iso(dt)) >= 0; }
+function off(dt) { return dt.getDay() === 6 || holiday(dt); }
+function shift(dt, step) { do { dt = add(dt, step); } while (off(dt)); return dt; }
+/* 정기총회일을 빼고 거꾸로 weeks주를 센 앞날 */
+function before(agm, weeks) { return add(agm, -(weeks * 7 + 1)); }
+function calc() {
+  var v = document.getElementById('agm').value;
+  var out = document.getElementById('result');
+  if (!v) { out.innerHTML = '<p>정기총회 날짜를 입력해 주십시오.</p>'; return; }
+  var p = v.split('-');
+  var agm = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  var fs = before(agm, 6), ar = before(agm, 1);
+  var html = '<p class="verdict">감사 전 재무제표: ' + fmt(fs) + '까지</p><p>회사가 감사인에게 제출하는 기한입니다(정기총회 6주 전).</p>';
+  if (holiday(fs)) html += '<p class="note">계산된 기한이 공휴일입니다. 금융감독원은 그다음 영업일인 ' + fmt(shift(fs, 1)) + '을 제출 기한으로 인정한다고 안내하지만, 그 전 영업일인 ' + fmt(shift(fs, -1)) + '까지 제출하는 것이 안전합니다.</p>';
+  else if (fs.getDay() === 6) html += '<p class="note">계산된 기한이 토요일입니다. 금융감독원 안내에는 토요일에 대한 설명이 따로 없으므로, 그 전 영업일인 ' + fmt(shift(fs, -1)) + '까지 제출하는 것이 안전합니다.</p>';
+  html += '<p class="verdict">감사보고서: ' + fmt(ar) + '까지</p><p>감사인이 회사에 제출하는 기한입니다(정기총회 1주 전).</p>';
+  if (off(ar)) html += '<p class="note">계산된 기한이 토요일이나 공휴일입니다. 그 전 영업일인 ' + fmt(shift(ar, -1)) + '까지 받는 일정으로 감사인과 협의하는 것이 안전합니다.</p>';
+  if (iso(fs) < "2026-12-18" || agm.getFullYear() > 2027) html += '<p class="note">공휴일은 2027년 날짜만 반영했습니다. 다른 해의 기한은 토요일과 일요일만 확인했으므로 공휴일인지 따로 확인해 주십시오.</p>';
+  html += '<p class="note">정기총회 날짜가 바뀌면 기한도 다시 계산해야 합니다. 법령 기준에 따른 참고 계산이며, 2027년에 새로 지정되는 임시공휴일은 반영되지 않습니다.</p>';
+  out.innerHTML = html;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>외부감사 대상 판정 | 외부감사·세무 실무 노트 · 로엘회계법인</title>
+<meta name="description" content="직전 사업연도 자산·부채·매출액·종업원 수로 외부감사 대상 여부를 「주식회사 등의 외부감사에 관한 법률 시행령」 제5조 기준에 따라 판정합니다.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="name" href="../index.html">외부감사·세무 실무 노트</a>
+  <span class="org">로엘회계법인 대표공인회계사</span>
+  <nav><a href="../index.html#tools">실무 도구</a><a href="../index.html#notes">실무 해설</a><a href="../index.html#about">소개</a><a href="../index.html#contact">문의</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>외부감사 대상 판정</h1>
+  <p class="meta">기준: 「주식회사 등의 외부감사에 관한 법률」 제4조, 같은 법 시행령 제5조(2026. 5. 26. 시행) · 최종 확인 2026. 12. 13.</p>
+  <p class="lead">직전 사업연도 말 기준 재무 수치(매출액은 직전 사업연도 기준)를 억원 단위로 입력해 주십시오. 입력한 정보는 사용하는 브라우저 안에서만 계산하며 별도로 전송하거나 저장하지 않습니다.</p>
+
+  <form class="tool" id="f" onsubmit="judge(); return false;">
+    <label for="type">회사 형태</label>
+    <select id="type" onchange="toggle()">
+      <option value="stock">주식회사</option>
+      <option value="llc">유한회사</option>
+    </select>
+
+    <label class="check"><input type="checkbox" id="listed"> 주권상장법인이거나, 해당 사업연도 또는 다음 사업연도에 상장하려는 회사입니다.</label>
+    <div id="convBox" style="display:none">
+      <label class="check"><input type="checkbox" id="conv"> 2019. 11. 1. 이후 주식회사에서 유한회사로 조직을 변경했고, 그 등기일부터 5년이 지나지 않았습니다.</label>
+    </div>
+
+    <label for="asset">자산총액(억원)</label>
+    <input type="number" id="asset" min="0" step="0.1" inputmode="decimal">
+    <label for="debt">부채총액(억원)</label>
+    <input type="number" id="debt" min="0" step="0.1" inputmode="decimal">
+    <label for="sales">직전 사업연도 매출액(억원, 사업연도가 12개월 미만이면 12개월로 환산한 금액)</label>
+    <input type="number" id="sales" min="0" step="0.1" inputmode="decimal">
+    <label for="emp">종업원 수(명, 일용근로자 등과 파견근로자 제외)</label>
+    <input type="number" id="emp" min="0" step="1" inputmode="numeric">
+    <div id="memBox" style="display:none">
+      <label for="mem">사원 수(명, 정관에 적힌 사원)</label>
+      <input type="number" id="mem" min="0" step="1" inputmode="numeric">
+    </div>
+    <button type="submit">판정하기</button>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+
+  <h2>판정 기준</h2>
+  <div class="table-wrap"><table>
+    <tr><th>구분</th><th>대상이 되는 경우</th></tr>
+    <tr><td>규모 기준과 관계없이 대상인 회사</td><td>주권상장법인, 해당 또는 다음 사업연도에 상장하려는 회사(「주식회사 등의 외부감사에 관한 법률」 제4조 제1항 제1호·제2호)</td></tr>
+    <tr><td>주식회사</td><td>자산 500억원 이상 또는 매출액 500억원 이상, 또는 자산 120억원 이상·부채 70억원 이상·매출액 100억원 이상·종업원 100명 이상 중 두 가지 이상(같은 법 시행령 제5조 제1항)</td></tr>
+    <tr><td>유한회사</td><td>자산 500억원 이상 또는 매출액 500억원 이상, 또는 자산 120억원 이상·부채 70억원 이상·매출액 100억원 이상·종업원 100명 이상·사원 50명 이상 중 세 가지 이상. 2019. 11. 1. 이후 주식회사에서 조직을 변경한 회사는 등기일부터 5년까지 주식회사 기준(같은 조 제2항)</td></tr>
+  </table></div>
+  <p class="basis">주권상장법인이 아닌 공기업·준정부기관, 해당 사업연도에 최초로 설립등기를 한 회사, 감사인 선임기간 종료일에 해산·청산·파산 등기나 1년 이상 휴업 등 법령이 정한 사유에 해당하는 회사(감사인을 선임한 뒤 이런 사유에 해당하게 되어 증권선물위원회가 인정한 회사 포함)는 외부감사를 받지 않을 수 있습니다(「주식회사 등의 외부감사에 관한 법률」 제4조 제2항, 같은 법 시행령 제5조 제3항). 이 판정기는 이 제외 사유를 판정하지 않습니다. 이 판정은 법령상 규모 기준에 따른 참고 결과이며 확정 판단이 아닙니다.</p>
+
+  <section class="contact" id="contact">
+    <p>카카오톡 채널 '로엘회계법인'</p>
+    <a class="btn" href="https://pf.kakao.com/_pAjBX/chat" rel="noopener">카카오톡으로 문의하기</a>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap legal-id">외부감사·세무 실무 노트 · 로엘회계법인 대표공인회계사</div></footer>
+
+<script>
+function toggle() {
+  var llc = document.getElementById('type').value === 'llc';
+  document.getElementById('convBox').style.display = llc ? 'block' : 'none';
+  document.getElementById('memBox').style.display = llc ? 'block' : 'none';
+}
+function num(id) {
+  var v = document.getElementById(id).value;
+  return v === '' ? null : Number(v);
+}
+function judge() {
+  var out = document.getElementById('result');
+  var type = document.getElementById('type').value;
+  var listed = document.getElementById('listed').checked;
+  var conv = document.getElementById('conv').checked;
+  var a = num('asset'), d = num('debt'), s = num('sales'), e = num('emp'), m = num('mem');
+  var html = '';
+  if (listed) {
+    html = '<p class="verdict">외부감사 대상 요건에 해당합니다.</p><p>주권상장법인이거나 해당 사업연도 또는 다음 사업연도 중에 주권상장법인이 되려는 회사는 규모 기준과 관계없이 「주식회사 등의 외부감사에 관한 법률」 제4조 제1항 제1호·제2호에 해당합니다.</p>';
+    out.innerHTML = html + tail(true); return;
+  }
+  if ([a, d, s, e].some(function (x) { return x === null; }) || (type === 'llc' && !conv && m === null)) {
+    out.innerHTML = '<p>모든 항목을 입력해야 판정할 수 있습니다. 결산이 확정되지 않았다면 확정 뒤의 수치로 판정하십시오.</p>'; return;
+  }
+  var big = [];
+  if (a >= 500) big.push('자산총액 500억원 이상');
+  if (s >= 500) big.push('매출액 500억원 이상');
+  var hits = [];
+  if (a >= 120) hits.push('자산총액 120억원 이상');
+  if (d >= 70) hits.push('부채총액 70억원 이상');
+  if (s >= 100) hits.push('매출액 100억원 이상');
+  if (e >= 100) hits.push('종업원 100명 이상');
+  var stockRule = (type === 'stock') || conv;
+  if (!stockRule && m >= 50) hits.push('사원 50명 이상');
+  var need = stockRule ? 2 : 3;
+  var basis = stockRule ? (type === 'stock' ? '「주식회사 등의 외부감사에 관한 법률 시행령」 제5조 제1항' : '「주식회사 등의 외부감사에 관한 법률 시행령」 제5조 제2항 단서(주식회사 기준 적용)') : '「주식회사 등의 외부감사에 관한 법률 시행령」 제5조 제2항';
+  var target = big.length > 0 || hits.length >= need;
+  if (target) {
+    html = '<p class="verdict">외부감사 대상 요건에 해당합니다.</p>';
+    if (big.length > 0) html += '<p>해당 항목: ' + big.join(', ') + '(한 가지만 충족해도 대상).</p>';
+    else html += '<p>해당 항목 ' + hits.length + '개: ' + hits.join(', ') + '. ' + need + '개 이상 충족하면 대상입니다.</p>';
+  } else {
+    html = '<p class="verdict">입력한 수치로는 규모 기준에 해당하지 않습니다.</p>';
+    html += '<p>해당 항목 ' + hits.length + '개' + (hits.length ? ': ' + hits.join(', ') : '') + '. ' + need + '개 이상 충족해야 대상입니다.</p>';
+    if (hits.length === need - 1) html += '<p>요건을 한 가지만 더 충족하면 대상이 됩니다. 결산이 확정되면 최종 수치로 다시 판정해야 합니다.</p>';
+  }
+  html += '<p class="basis">근거: ' + basis + '</p>';
+  out.innerHTML = html + tail(target);
+}
+function tail(target) {
+  var t = '';
+  if (target) t += '<p>직전 사업연도에 회계감사를 받지 않은 회사라면 감사인 선임 기한은 사업연도 개시일부터 4개월 이내입니다. <a href="appointment-deadline.html">선임 기한 계산</a></p>';
+  t += '<p class="note">법령상 규모 기준에 따른 참고 결과이며 확정 판단이 아닙니다. 외부감사 제외 사유(「주식회사 등의 외부감사에 관한 법률」 제4조 제2항) 해당 여부는 별도로 검토해야 합니다.</p>';
+  return t;
+}
+</script>
+</body>
+</html>
