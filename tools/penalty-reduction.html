@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수정신고·기한 후 신고 가산세 감면율 계산 | 외부감사·세무 실무 노트 · 로엘회계법인</title>
+<meta name="description" content="법정신고기한과 신고일을 넣으면 수정신고(과소신고·초과환급신고가산세 90%~10%)와 기한 후 신고(무신고가산세 50%~20%)에 적용되는 감면율과 감면율이 낮아지기 전 마지막 날을 계산합니다.">
+<link rel="canonical" href="https://loel-ac.github.io/tools/penalty-reduction.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="외부감사·세무 실무 노트">
+<meta property="og:title" content="수정신고·기한 후 신고 가산세 감면율 계산">
+<meta property="og:description" content="법정신고기한과 신고일로 가산세 감면율과 감면율이 낮아지기 전 마지막 날을 계산합니다.">
+<meta property="og:url" content="https://loel-ac.github.io/tools/penalty-reduction.html">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "수정신고·기한 후 신고 가산세 감면율 계산",
+  "url": "https://loel-ac.github.io/tools/penalty-reduction.html",
+  "description": "법정신고기한과 신고일로 「국세기본법」 제48조 제2항에 따른 가산세 감면율과 구간별 마지막 날을 계산합니다.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "웹 브라우저",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-20",
+  "author": { "@type": "Person", "name": "로엘회계법인 대표공인회계사", "jobTitle": "대표공인회계사", "worksFor": { "@type": "AccountingService", "name": "로엘회계법인" } }
+}
+</script>
+<style>#result tr.on td { color: var(--navy-deep); font-weight: 700; }</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="name" href="../index.html">외부감사·세무 실무 노트</a>
+  <span class="org">로엘회계법인 대표공인회계사</span>
+  <nav><a href="../index.html#tools">실무 도구</a><a href="../index.html#notes">실무 해설</a><a href="../index.html#about">소개</a><a href="../index.html#contact">문의</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>수정신고·기한 후 신고 가산세 감면율 계산</h1>
+  <p class="meta">기준: 「국세기본법」 제4조, 제5조 제1항, 제48조 제2항·제3항, 같은 법 시행령 제28조 제2항, 제29조, 「민법」 제157조, 제160조 · 최종 확인 2026. 12. 20.</p>
+  <p class="lead">법정신고기한이 지난 후 수정신고를 하면 과소신고·초과환급신고가산세가 경과 기간에 따라 90%부터 10%까지 감면되고, 기한 후 신고를 하면 무신고가산세가 50%부터 20%까지 감면됩니다. 법정신고기한과 신고일(예정일)을 넣으면 적용되는 감면율과 감면율이 낮아지기 전 마지막 날을 계산합니다.</p>
+
+  <form class="tool" onsubmit="calc(); return false;">
+    <label for="kind">신고 종류(법정신고기한까지 과세표준신고서를 제출했으면 수정신고, 제출하지 않았으면 기한 후 신고)</label>
+    <select id="kind">
+      <option value="amend">수정신고</option>
+      <option value="late">기한 후 신고</option>
+    </select>
+    <label for="due">법정신고기한</label>
+    <input type="date" id="due">
+    <label for="filed">신고일(예정일)</label>
+    <input type="date" id="filed">
+    <button type="submit">계산하기</button>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+
+  <h2>경과 기간별 감면율</h2>
+  <div class="table-wrap"><table class="stack">
+    <tr><th>법정신고기한이 지난 후</th><th>수정신고</th><th>기한 후 신고</th></tr>
+    <tr><td>1개월 이내</td><td data-label="수정신고">90%</td><td data-label="기한 후 신고">50%</td></tr>
+    <tr><td>1개월 초과 3개월 이내</td><td data-label="수정신고">75%</td><td data-label="기한 후 신고">30%</td></tr>
+    <tr><td>3개월 초과 6개월 이내</td><td data-label="수정신고">50%</td><td data-label="기한 후 신고">20%</td></tr>
+    <tr><td>6개월 초과 1년 이내</td><td data-label="수정신고">30%</td><td data-label="기한 후 신고">감면 없음</td></tr>
+    <tr><td>1년 초과 1년 6개월 이내</td><td data-label="수정신고">20%</td><td data-label="기한 후 신고">감면 없음</td></tr>
+    <tr><td>1년 6개월 초과 2년 이내</td><td data-label="수정신고">10%</td><td data-label="기한 후 신고">감면 없음</td></tr>
+  </table></div>
+  <p class="basis">근거: 「국세기본법」 제48조 제2항 제1호(수정신고 — 같은 법 제47조의3에 따른 과소신고·초과환급신고가산세만 해당), 제2호(기한 후 신고 — 같은 법 제47조의2에 따른 무신고가산세만 해당)</p>
+
+  <h2>기간 계산 방법</h2>
+  <p>경과 기간은 법정신고기한의 다음 날부터 셉니다. 성실신고확인서를 제출하지 않고 신고기한 연장도 받지 않은 12월 결산법인의 2026 사업연도 법인세 법정신고기한은 2027년 3월 31일(수)이므로, 수정신고는 4월 30일까지 90%, 6월 30일까지 75%, 9월 30일까지 50%, 2028년 3월 31일까지 30%, 2028년 9월 30일까지 20%, 2029년 3월 31일까지 10%를 감면받습니다. 기한 후 신고는 4월 30일까지 50%, 6월 30일까지 30%, 9월 30일까지 20%입니다.</p>
+  <p>법정신고기한이 토요일·일요일·공휴일(대체공휴일·노동절 포함)이면 그다음 날이 기한이 되므로, 계산기는 입력한 날짜가 이에 해당하면 그다음 영업일을 법정신고기한으로 보고 계산합니다.</p>
+  <p>구간의 마지막 날이 토요일이나 공휴일이면 「민법」 제161조에 따라 그다음 날까지 늘어난다고 볼 여지가 있으나, 2026. 12. 20. 확인한 국세청 해석 중 이 점을 직접 다룬 것은 찾지 못했습니다. 그래서 계산기는 달력상 마지막 날을 표시하고, 신고일이 그다음 영업일 이내이면 두 감면율을 함께 보여 줍니다. 그 전 영업일까지 신고하는 것이 안전합니다.</p>
+  <p class="basis">근거: 「국세기본법」 제4조(기간 계산은 「민법」에 따름), 제5조 제1항(기한의 특례), 「민법」 제157조(첫날 불산입), 제160조(월 단위 기간의 만료), 제161조(공휴일 등과 기간의 만료점), 「법인세법」 제60조 제1항(사업연도 종료일이 속하는 달의 말일부터 3개월, 성실신고확인서 제출 법인은 4개월)</p>
+
+  <h2>감면되지 않는 경우</h2>
+  <ul>
+    <li>세무공무원이 조사에 착수한 것을 알고 수정신고서나 기한후과세표준신고서를 제출한 경우, 관할 세무서장으로부터 과세자료 해명 통지를 받고 수정신고서를 제출한 경우에는 감면되지 않습니다. 국세청은 세무조사 사전통지를 받은 뒤 조사 착수 예정일 전에 한 수정신고도 감면 대상이 아니라고 보았습니다(과세기준자문 기준-2026-법규기본-0140, 2026. 10. 29.).</li>
+    <li>감면은 수정신고의 과소신고·초과환급신고가산세와 기한 후 신고의 무신고가산세에만 적용됩니다. 납부지연가산세는 이 규정으로 감면되지 않습니다.</li>
+    <li>신고서에 반드시 붙여야 할 서류를 내지 않아 신고로 보지 않음에 따라 부과되는 가산세는 수정신고서를 제출해도 감면되지 않습니다.</li>
+    <li>수정신고 감면율은 과세표준신고서를 법정신고기한까지 제출한 경우에 적용됩니다. 기한 후 신고를 한 뒤 다시 고쳐 신고하는 경우에는 이 감면율이 적용되지 않습니다.</li>
+  </ul>
+  <p class="basis">근거: 「국세기본법」 제48조 제2항 제1호·제2호(괄호 포함), 같은 법 시행령 제29조, 국세기본법 기본통칙 48-0…5</p>
+  <p>세법에 따른 예정신고·중간신고를 적게 하거나 하지 않았다가 확정신고기한까지 수정신고나 기한 후 신고를 한 경우(「국세기본법」 제48조 제2항 제3호 다목·라목, 50%)와 제출·등록 등의 의무를 기한이 지난 후 1개월 이내에 이행한 경우(같은 호 나목, 50%)는 감면 방식이 달라 이 계산기에서 다루지 않습니다. 법인세 신고기한 연장을 받은 경우의 기산일도 개별 확인이 필요합니다.</p>
+
+  <h2>감면 신청과 경정청구</h2>
+  <p>감면을 받으려면 감면받을 가산세와 관계되는 세목·부과연도, 가산세의 종류·금액을 적은 신청서를 관할 세무서장에게 제출합니다(「국세기본법」 제48조 제3항, 같은 법 시행령 제28조 제2항). 세금을 실제보다 많이 신고한 경우에는 수정신고가 아니라 경정청구로 바로잡습니다(「국세기본법」 제45조의2). 쟁점별 해석은 <a href="refund-claim-issues.html">경정청구 쟁점별 해석 찾기</a>에서 확인할 수 있습니다.</p>
+
+  <section class="contact" id="contact">
+    <p>카카오톡 채널 '로엘회계법인 강수진CPA'</p>
+    <a class="btn" href="https://pf.kakao.com/_bxdmDX/chat" rel="noopener">카카오톡으로 문의하기</a>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap legal-id">외부감사·세무 실무 노트 · 로엘회계법인 대표공인회계사 · <a href="../privacy.html">개인정보 처리방침</a></div></footer>
+
+<script>
+var W = ['일', '월', '화', '수', '목', '금', '토'];
+/* 공휴일(대체공휴일·노동절 포함): 2026년과 2027년. 출처: 우주항공청 2026년·2027년 월력요항, 「관공서의 공휴일에 관한 규정」 제2조·제3조 */
+var H = ['2026-01-01', '2026-02-16', '2026-02-17', '2026-02-18', '2026-03-01', '2026-03-02', '2026-05-01', '2026-05-05', '2026-05-24', '2026-05-25', '2026-06-03', '2026-06-06', '2026-07-17', '2026-08-15', '2026-08-17', '2026-09-24', '2026-09-25', '2026-09-26', '2026-10-03', '2026-10-05', '2026-10-09', '2026-12-25',
+  '2027-01-01', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09', '2027-03-01', '2027-05-01', '2027-05-03', '2027-05-05', '2027-05-13', '2027-06-06', '2027-07-17', '2027-07-19', '2027-08-15', '2027-08-16', '2027-09-14', '2027-09-15', '2027-09-16', '2027-10-03', '2027-10-04', '2027-10-09', '2027-10-11', '2027-12-25', '2027-12-27'];
+var T = {
+  amend: { name: '수정신고', tax: '과소신고·초과환급신고가산세', limit: '2년', ho: '제1호', exclude: '세무조사 착수를 알고 하거나 과세자료 해명 통지를 받고 한 수정신고는 감면되지 않으며,', rows: [[1, 90, '1개월 이내'], [3, 75, '1개월 초과 3개월 이내'], [6, 50, '3개월 초과 6개월 이내'], [12, 30, '6개월 초과 1년 이내'], [18, 20, '1년 초과 1년 6개월 이내'], [24, 10, '1년 6개월 초과 2년 이내']] },
+  late: { name: '기한 후 신고', tax: '무신고가산세', limit: '6개월', ho: '제2호', exclude: '세무조사 착수를 알고 한 기한 후 신고는 감면되지 않으며,', rows: [[1, 50, '1개월 이내'], [3, 30, '1개월 초과 3개월 이내'], [6, 20, '3개월 초과 6개월 이내']] }
+};
+function iso(dt) { return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); }
+function fmt(dt) { return dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일(' + W[dt.getDay()] + ')'; }
+function add(dt, n) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n); }
+function off(dt) { return dt.getDay() === 0 || dt.getDay() === 6 || H.indexOf(iso(dt)) >= 0; }
+function known(dt) { return dt.getFullYear() === 2026 || dt.getFullYear() === 2027; }
+function parse(v) { var p = v.split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+/* 법정신고기한 다음 날부터 n개월이 끝나는 날(「민법」 제157조·제160조) */
+function periodEnd(due, n) {
+  var s = add(due, 1), y = s.getFullYear(), m = s.getMonth() + n, d = s.getDate();
+  var same = new Date(y, m, d);
+  if (same.getMonth() !== ((m % 12) + 12) % 12) return new Date(y, m + 1, 0);
+  return add(same, -1);
+}
+function calc() {
+  var out = document.getElementById('result');
+  var k = T[document.getElementById('kind').value];
+  var dv = document.getElementById('due').value, fv = document.getElementById('filed').value;
+  if (!dv || !fv) { out.innerHTML = '<p>법정신고기한과 신고일을 모두 입력해 주십시오.</p>'; return; }
+  var due = parse(dv), filed = parse(fv), html = '', pre = '';
+  if (off(due)) {
+    var moved = due;
+    do { moved = add(moved, 1); } while (off(moved));
+    pre = '<p class="note">입력한 ' + fmt(due) + '은 토요일·일요일·공휴일이므로 그다음 영업일인 ' + fmt(moved) + '을 법정신고기한으로 보고 계산했습니다.</p>';
+    due = moved;
+  }
+  if (iso(filed) <= iso(due)) {
+    out.innerHTML = '<p class="verdict">법정신고기한이 지나지 않았습니다</p><p>신고일이 법정신고기한(' + fmt(due) + ') 이전이므로 이 감면 규정이 적용되는 경우가 아닙니다. 법정신고기한이 지난 후의 ' + k.name + '에 쓰는 계산기입니다.</p>' + pre;
+    return;
+  }
+  var hit = -1, ends = [];
+  for (var i = 0; i < k.rows.length; i++) {
+    ends.push(periodEnd(due, k.rows[i][0]));
+    if (hit < 0 && iso(filed) <= iso(ends[i])) hit = i;
+  }
+  /* 바로 앞 구간의 마지막 날이 토·일·공휴일이고 신고일이 그다음 영업일 이내인 경우: 두 값을 함께 보임 */
+  var prev = hit >= 0 ? hit - 1 : k.rows.length - 1, ext = null, alt = '';
+  if (prev >= 0 && off(ends[prev])) {
+    ext = ends[prev];
+    do { ext = add(ext, 1); } while (off(ext));
+    if (iso(filed) > iso(ends[prev]) && iso(filed) <= iso(ext)) {
+      alt = '<p class="note">바로 앞 구간(' + k.rows[prev][2] + ')의 마지막 날인 ' + fmt(ends[prev]) + '이 토요일·일요일·공휴일입니다. 기간의 마지막 날이 토요일·공휴일이면 그다음 날 만료한다는 「민법」 제161조가 이 구간에도 적용된다고 보면 그다음 영업일인 ' + fmt(ext) + '까지 ' + k.rows[prev][1] + '%가 적용됩니다. 2026. 12. 20. 확인한 국세청 해석 중 이 점을 직접 다룬 것을 찾지 못해 달력 기준 감면율과 함께 표시했습니다.</p>';
+    }
+  }
+  if (alt) {
+    html += '<p class="verdict">' + (hit >= 0 ? '감면율 ' + k.rows[hit][1] + '%' : '감면 없음') + '(마지막 날이 늘어난다고 보면 ' + k.rows[prev][1] + '%)</p>';
+    html += '<p>달력 기준으로는 법정신고기한(' + fmt(due) + ')이 지난 후 ' + (hit >= 0 ? k.rows[hit][2] + '에 한 ' + k.name + '로 ' + k.tax + '의 ' + k.rows[hit][1] + '%가 감면됩니다.' : k.limit + '을 넘겨 한 ' + k.name + '로 ' + k.tax + '가 감면되지 않습니다.') + '</p>';
+    html += alt;
+  } else if (hit >= 0) {
+    html += '<p class="verdict">감면율 ' + k.rows[hit][1] + '%</p>';
+    html += '<p>법정신고기한(' + fmt(due) + ')이 지난 후 ' + k.rows[hit][2] + '에 한 ' + k.name + '입니다. ' + k.tax + '의 ' + k.rows[hit][1] + '%가 감면됩니다.</p>';
+    if (hit + 1 < k.rows.length) html += '<p>이 감면율은 ' + fmt(ends[hit]) + '까지 적용되고, 그다음 날부터 ' + k.rows[hit + 1][1] + '%로 낮아집니다.</p>';
+    else html += '<p>이 감면율은 ' + fmt(ends[hit]) + '까지 적용되고, 그다음 날부터는 감면되지 않습니다.</p>';
+  } else {
+    html += '<p class="verdict">감면 없음</p>';
+    html += '<p>법정신고기한(' + fmt(due) + ')이 지난 후 ' + k.limit + '을 넘겨 한 ' + k.name + '이므로 ' + k.tax + '가 감면되지 않습니다. 감면 구간은 ' + fmt(ends[ends.length - 1]) + '에 끝났습니다.</p>';
+  }
+  html += pre;
+  html += '<div class="table-wrap"><table class="stack"><tr><th>경과 기간</th><th>마지막 날</th><th>감면율</th></tr>';
+  var warn = false, unknown = false;
+  for (var j = 0; j < k.rows.length; j++) {
+    if (off(ends[j])) warn = true;
+    if (!known(ends[j])) unknown = true;
+    html += '<tr' + (j === hit ? ' class="on"' : '') + '><td>' + k.rows[j][2] + '</td><td data-label="마지막 날">' + fmt(ends[j]) + '</td><td data-label="감면율">' + k.rows[j][1] + '%</td></tr>';
+  }
+  html += '</table></div>';
+  if (warn) html += '<p class="note">마지막 날이 토요일·일요일·공휴일인 구간은 그 전 영업일까지 신고하는 것이 안전합니다.</p>';
+  if (unknown || !known(due)) html += '<p class="note">공휴일은 2026년과 2027년 날짜만 반영했습니다. 다른 해의 날짜는 토요일과 일요일만 확인했으므로 공휴일인지 따로 확인해 주십시오.</p>';
+  html += '<p class="note">' + k.exclude + ' 납부지연가산세는 이 규정으로 감면되지 않습니다. 법령 기준에 따른 참고 계산이며, 새로 지정되는 임시공휴일은 반영되지 않습니다.</p>';
+  html += '<p class="basis">근거: 「국세기본법」 제48조 제2항 ' + k.ho + '(감면율), 제4조, ' + (pre ? '제5조 제1항(기한의 특례), ' : '') + '같은 법 시행령 제29조(감면 제외), 「민법」 제157조, 제160조(기간 계산)' + (alt ? ', 제161조(공휴일 등과 기간의 만료점)' : '') + '</p>';
+  out.innerHTML = html;
+}
+</script>
+</body>
+</html>
