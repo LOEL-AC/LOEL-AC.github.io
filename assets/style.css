@@ -221,7 +221,7 @@ article > .lead + p > a:only-child {
 
 .action-link::after,
 article > .lead + p > a:only-child::after {
-  content: " \2192";
+  content: "\00a0\2192";
 }
 
 .action-link:hover,
@@ -272,7 +272,7 @@ article > .lead + p > a:only-child:hover {
 }
 
 .card strong::after {
-  content: " \2192";
+  content: "\00a0\2192";
   font-weight: 400;
   color: var(--accent);
 }
